@@ -15,7 +15,7 @@ RUN uv export --frozen --no-dev --no-emit-project --format requirements-txt -o /
 FROM deps AS model
 RUN /opt/venv/bin/python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5', cache_dir='/opt/models')"
 
-FROM python:3.12-slim-bookworm AS runtime
+FROM python:3.15-slim-bookworm AS runtime
 # Debian security fixes published after the base image was built.
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
